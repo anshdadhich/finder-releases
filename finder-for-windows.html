@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finder for Windows - free file search and launcher</title>
+  <meta name="description" content="Finder is a free file search and launcher for Windows 10/11. This is not Apple's macOS Finder: Finder for Windows searches apps, files, folders, math and the web with Ctrl+Space." />
+  <link rel="canonical" href="https://finderrr.vercel.app/finder-for-windows.html" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Finder available for Windows?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Finder is a free file search and launcher for Windows 10 and 11. There is no official Apple Finder for Windows; macOS Finder and Finder for Windows are different products." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Finder free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Finder for Windows is free, with no subscription and no account." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Finder work offline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything is local and offline. Only web queries prefixed with @ go online." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Finder different from Everything?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both index the NTFS file table directly. Everything is a filename search window with content search and network index serving. Finder adds a launcher, calculator, path jumps and web search in one box. See the Finder vs Everything comparison." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#070709;--surface:#0e0e13;--border:rgba(255,255,255,.08);--text:#f3f3f6;--muted:#8b8b98;--dim:#545460}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.65;display:flex;flex-direction:column;align-items:center;padding:0 24px}
+    header{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--border)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--text)}
+    .brand img{width:24px;height:24px;border-radius:6px}
+    nav a{color:var(--muted);text-decoration:none;font-size:13.5px;margin-left:18px}
+    nav a:hover{color:var(--text)}
+    main{width:100%;max-width:860px;padding:56px 0 40px}
+    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1.1;letter-spacing:-.5px;margin-bottom:14px}
+    h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:42px 0 12px}
+    h3{font-size:15.5px;font-weight:600;margin:22px 0 6px}
+    p{color:var(--muted);margin-bottom:14px;max-width:720px}
+    p strong,li strong{color:var(--text)}
+    a{color:#5b8cff}
+    ul{margin:0 0 14px 20px;color:var(--muted)}
+    li{margin-bottom:6px}
+    .note{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:18px 0;max-width:720px;color:var(--muted);font-size:14px}
+    .cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#050507;text-decoration:none;font-weight:500;font-size:14px;padding:11px 18px;border-radius:8px;margin:10px 0}
+    .updated{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);margin-top:6px}
+    footer{width:100%;max-width:860px;border-top:1px solid var(--border);padding:20px 0 40px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    footer a{color:var(--muted);text-decoration:none}
+    @media(max-width:600px){h1{font-size:36px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="logo.png" alt="Finder logo">Finder</a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="compare.html">Finder vs Everything</a>
+      <a href="https://github.com/anshdadhich/finder-releases/releases">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Finder for Windows</h1>
+    <p class="updated">Last updated: December 6, 2026</p>
+    <p><strong>Finder is a free file search and launcher for Windows 10 and 11.</strong> It opens with Ctrl+Space and searches apps, files, folders, math and the web from one box. It is built in Rust with Tauri and indexes files directly from the NTFS file table, so results appear as you type across millions of files.</p>
+    <p>Download: <a href="https://github.com/anshdadhich/finder-releases/releases">github.com/anshdadhich/finder-releases/releases</a></p>
+    <a class="cta" href="https://github.com/anshdadhich/finder-releases/releases">Download Finder for Windows</a>
+
+    <h2>Is this the same Finder as on a Mac?</h2>
+    <p><strong>No.</strong> macOS Finder is Apple's file manager that ships with every Mac. Finder for Windows (this app) is a separate, third-party search and launcher utility for Windows, published at finderrr.vercel.app. If you are on a Mac looking for Spotlight-style search, you do not need this app.</p>
+
+    <h2>Other products named Finder</h2>
+    <ul>
+      <li><strong>Finder.com</strong> - a financial comparison website, unrelated.</li>
+      <li><strong>Finder in jv16 PowerTools</strong> - a Windows file and registry search utility, unrelated.</li>
+      <li><strong>Finder by TN Dev Lab Studio</strong> (github.com/rjppppppp/Finder) - a different open-source Windows search app, unrelated.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <h3>Is Finder available for Windows?</h3>
+    <p>Yes. Finder is a free file search and launcher for Windows 10 and 11. There is no official Apple Finder for Windows; macOS Finder and Finder for Windows are different products.</p>
+
+    <h3>Is Finder free?</h3>
+    <p>Yes. Finder for Windows is free, with no subscription and no account.</p>
+
+    <h3>Does Finder work offline?</h3>
+    <p>Yes. Everything is local and offline. Only web queries prefixed with @ go online.</p>
+
+    <h3>How is Finder different from Everything?</h3>
+    <p>Both index the NTFS file table directly. Everything is a filename search window with content search and network index serving. Finder adds a launcher, calculator, path jumps and web search in one box. See the <a href="compare.html">Finder vs Everything comparison</a>.</p>
+
+    <div class="note">If you arrived here looking for Apple's Finder, that is part of macOS and not available for Windows. This page is about the separate Windows app at finderrr.vercel.app.</div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Finder. Built with Rust &amp; Tauri.</span>
+    <span><a href="./">Home</a> &middot; <a href="compare.html">Finder vs Everything</a></span>
+  </footer>
+</body>
+</html>

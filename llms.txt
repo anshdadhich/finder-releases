@@ -1,0 +1,29 @@
+# Finder
+
+> Finder is a free Windows file search and launcher built in Rust with Tauri. It indexes files using the NTFS MFT and USN journal, launches apps, resolves paths, does inline math and web queries, and opens with Ctrl+Space.
+
+Important: this is Finder for Windows (finderrr.vercel.app), not Apple's macOS Finder and not finder.com.
+
+## What it does
+- Instant file search across millions of files (NTFS MFT + USN journal, live updates)
+- App launcher
+- Direct path jumps, including %TEMP% style variables and UNC shares
+- Inline calculator
+- Web search with the @ prefix
+- Custom hotkeys (Ctrl+Space default, Alt+Space or custom), accent colors, corner radius, acrylic blur, file previews
+
+## Facts
+- Platform: Windows 10/11
+- Price: free
+- Installer: ~3 MB; RAM: 150-250 MB; cache: ~28-45 MB for 3M files
+- Initial scan: 3M+ files in ~40s
+- 100% local and offline (only @ web queries leave the machine)
+- Built with Rust and Tauri
+
+## Pages
+- Home: https://finderrr.vercel.app/
+- Finder vs Everything: https://finderrr.vercel.app/compare.html
+- Finder for Windows: https://finderrr.vercel.app/finder-for-windows.html
+
+## Links
+- Download: https://github.com/anshdadhich/finder-releases/releases

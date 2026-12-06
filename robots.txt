@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finderrr.vercel.app/sitemap.xml
