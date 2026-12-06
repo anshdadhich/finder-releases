@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finder - File Search tool for Windows</title>
+  <title>Finder for Windows - Free File Search &amp; Launcher</title>
   <meta name="description" content="Finder is a free Windows file search and launcher. Find any file instantly, launch apps, jump to paths, calculate and search the web from one box with Ctrl+Space." />
+  <meta property="og:title" content="Finder for Windows - Free File Search &amp; Launcher" />
+  <meta property="og:description" content="Free Windows file search and launcher. Instant NTFS search, app launcher, path jumps, calculator and web queries with Ctrl+Space." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://finderrr.vercel.app/" />
+  <meta property="og:image" content="https://finderrr.vercel.app/logo.png" />
   <link rel="canonical" href="https://finderrr.vercel.app/" />
   <script type="application/ld+json">
   {
@@ -40,6 +45,44 @@
     "url": "https://finderrr.vercel.app/",
     "logo": "https://finderrr.vercel.app/logo.png",
     "sameAs": ["https://github.com/anshdadhich/finder-releases"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Finder compare to Raycast, Everything, or Flow Launcher?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Finder uses the same direct NTFS MFT and USN Journal technology as Everything, but combines it with a modern launcher HUD, app launcher, calculator, path resolver and web query engine out of the box. Compared with Electron-based launchers like Raycast, Finder is built in Rust with Tauri: a ~3 MB installer, 150-250 MB RAM, no account, and 3M+ files indexed in about 40 seconds." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Finder request Administrator permissions on the first run?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Reading the NTFS Master File Table and subscribing to USN Journal updates requires administrator rights on Windows. If you decline, Finder falls back to standard user-level disk scanning." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is Windows SmartScreen showing an unrecognized app alert?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Finder is newly released, so SmartScreen has not accumulated download reputation for this binary yet. Click More info and Run anyway. A package submission is active on the Windows Package Manager (WinGet) and Microsoft Security Intelligence repositories." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much cache disk space and RAM does Finder use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For a drive with 3 million files the cache occupies about 28-45 MB. RAM typically stays between 150 and 250 MB depending on preview caches, and warm startup loads the cache in under a second." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I customize hotkeys, accent colors, and UI layout?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The default shortcut is Ctrl+Space and can be changed to Alt+Space or custom keys. You can also customize accent colors, corner radius, acrylic blur and file previews." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Finder send my file names or search history to external servers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Finder operates 100% locally and offline. The only network call happens when you prefix a query with @ to launch a web search." }
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2063,6 +2106,7 @@
             <a href="#faq">FAQ</a>
             <a href="#contact">Send Feedback</a>
             <a href="compare.html">Finder vs Everything</a>
+            <a href="everything-alternative.html">Everything Alternative</a>
             <a href="finder-for-windows.html">Finder for Windows</a>
           </div>
 

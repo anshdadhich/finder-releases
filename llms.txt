@@ -23,6 +23,7 @@ Important: this is Finder for Windows (finderrr.vercel.app), not Apple's macOS F
 ## Pages
 - Home: https://finderrr.vercel.app/
 - Finder vs Everything: https://finderrr.vercel.app/compare.html
+- Everything alternative: https://finderrr.vercel.app/everything-alternative.html
 - Finder for Windows: https://finderrr.vercel.app/finder-for-windows.html
 
 ## Links
