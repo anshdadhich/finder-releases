@@ -53,23 +53,20 @@ a:hover { text-decoration: underline; }
 
 .wrap { width: 100%; max-width: 980px; display: flex; flex-direction: column; min-height: 100vh; }
 
-/* Fixed controls - same as the homepage */
+/* Theme + Discord controls (inside the navbar on subpages) */
 .theme-toggle, .discord-toggle {
-  position: fixed;
-  top: 24px;
-  z-index: 50;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
   display: grid;
   place-items: center;
   transition: all 0.2s var(--ease-spring);
+  flex-shrink: 0;
 }
-.theme-toggle { right: 24px; cursor: pointer; }
-.discord-toggle { right: 68px; }
+.theme-toggle { cursor: pointer; }
 .theme-toggle:hover, .discord-toggle:hover { color: var(--text); border-color: var(--border-focus); transform: scale(1.04); }
 .theme-toggle:active, .discord-toggle:active { transform: scale(0.94); }
 
@@ -87,7 +84,7 @@ a:hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 15px; letter-spacing: -0.3px; text-decoration: none; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 24px; height: 24px; border-radius: 6px; }
-.top-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.top-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .top-nav a { color: var(--text-muted); font-size: 13px; text-decoration: none; transition: color 0.15s ease; }
 .top-nav a:hover { color: var(--text); text-decoration: none; }
 .top-nav a.active { color: var(--text); }
@@ -206,10 +203,8 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 
 @media (max-width: 720px) {
   h1 { font-size: 38px; }
   h2 { font-size: 27px; }
-  .top { justify-content: center; }
-  .top-nav { justify-content: center; gap: 16px; }
-  .theme-toggle { top: 14px; right: 14px; }
-  .discord-toggle { top: 14px; right: 58px; }
+  .top { flex-direction: column; align-items: center; gap: 14px; }
+  .top-nav { justify-content: center; gap: 14px; width: 100%; }
   td:first-child { white-space: normal; }
   .card { padding: 18px; }
 }
