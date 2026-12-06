@@ -38,8 +38,15 @@
     ]
   }
   </script>
+  <script>
+    const savedTheme = localStorage.getItem('fs-site-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-site-theme', savedTheme);
+  </script>
   <style>
     :root{--bg:#070709;--surface:#0e0e13;--border:rgba(255,255,255,.08);--text:#f3f3f6;--muted:#8b8b98;--dim:#545460}
+    html[data-site-theme="light"]{--bg:#fafafc;--surface:#fff;--border:rgba(0,0,0,.08);--text:#0f1013;--muted:#626470;--dim:#989aa4}
+    html[data-site-theme="light"] a{color:#0055ff}
+    html[data-site-theme="light"] .cta{background:#0f1013;color:#fff}
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.65;display:flex;flex-direction:column;align-items:center;padding:0 24px}
     header{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--border)}
@@ -72,6 +79,7 @@
       <a href="compare.html">Finder vs Everything</a>
       <a href="everything-alternative.html">Everything Alternative</a>
       <a href="https://github.com/anshdadhich/finder-releases/releases">Download</a>
+      <button id="themeToggle" title="Toggle theme" aria-label="Toggle theme" style="background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:13px;margin-left:18px">&#9680;</button>
     </nav>
   </header>
 
@@ -112,5 +120,13 @@
     <span>&copy; 2026 Finder. Built with Rust &amp; Tauri.</span>
     <span><a href="./">Home</a> &middot; <a href="compare.html">Finder vs Everything</a></span>
   </footer>
+  <script>
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-site-theme') === 'light' ? 'light' : 'dark';
+      const next = cur === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-site-theme', next);
+      localStorage.setItem('fs-site-theme', next);
+    });
+  </script>
 </body>
 </html>
