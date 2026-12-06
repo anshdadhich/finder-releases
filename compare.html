@@ -4,124 +4,139 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Finder vs Everything - Windows file search compared</title>
-  <meta name="description" content="Finder vs Everything on Windows: both index the NTFS file table, but Everything is a search window and Finder adds a launcher, calculator, path jumps and web search." />
+  <meta name="description" content="Finder vs Everything on Windows: both index the NTFS file table. Everything is the reference search window; Finder adds a launcher, calculator, path jumps and web search." />
+  <meta property="og:title" content="Finder vs Everything - Windows file search compared" />
+  <meta property="og:description" content="Both read the NTFS file table. Everything is the reference search window; Finder adds a launcher, calculator, path jumps and web search." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://finderrr.vercel.app/compare.html" />
+  <meta property="og:image" content="https://finderrr.vercel.app/logo.png" />
   <link rel="canonical" href="https://finderrr.vercel.app/compare.html" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    const savedTheme = localStorage.getItem('fs-site-theme');
-    if (savedTheme) document.documentElement.setAttribute('data-site-theme', savedTheme);
-  </script>
-  <style>
-    :root{--bg:#070709;--surface:#0e0e13;--border:rgba(255,255,255,.08);--text:#f3f3f6;--muted:#8b8b98;--dim:#545460}
-    html[data-site-theme="light"]{--bg:#fafafc;--surface:#fff;--border:rgba(0,0,0,.08);--text:#0f1013;--muted:#626470;--dim:#989aa4}
-    html[data-site-theme="light"] a{color:#0055ff}
-    html[data-site-theme="light"] .cta{background:#0f1013;color:#fff}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.65;display:flex;flex-direction:column;align-items:center;padding:0 24px}
-    header{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--border)}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--text)}
-    .brand img{width:24px;height:24px;border-radius:6px}
-    nav a{color:var(--muted);text-decoration:none;font-size:13.5px;margin-left:18px}
-    nav a:hover{color:var(--text)}
-    main{width:100%;max-width:860px;padding:56px 0 40px}
-    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1.1;letter-spacing:-.5px;margin-bottom:14px}
-    h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:42px 0 12px}
-    p{color:var(--muted);margin-bottom:14px;max-width:720px}
-    p strong,li strong{color:var(--text)}
-    a{color:#5b8cff}
-    table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:13.5px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-    th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-    th{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);font-weight:500}
-    tr:last-child td{border-bottom:none}
-    td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
-    ul{margin:0 0 14px 20px;color:var(--muted)}
-    li{margin-bottom:6px}
-    .cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#050507;text-decoration:none;font-weight:500;font-size:14px;padding:11px 18px;border-radius:8px;margin:10px 0}
-    .updated{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);margin-top:6px}
-    footer{width:100%;max-width:860px;border-top:1px solid var(--border);padding:20px 0 40px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    footer a{color:var(--muted);text-decoration:none}
-    @media(max-width:600px){h1{font-size:36px}td:first-child{white-space:normal}}
-  </style>
+  <link rel="stylesheet" href="subpage.css" />
 </head>
 <body>
-  <header>
-    <a class="brand" href="./"><img src="logo.png" alt="Finder logo">Finder</a>
-    <nav>
-      <a href="./">Home</a>
-      <a href="everything-alternative.html">Everything Alternative</a>
-      <a href="finder-for-windows.html">Finder for Windows</a>
-      <a href="https://github.com/anshdadhich/finder-releases/releases">Download</a>
-      <a href="https://discord.gg/XR8KCCAdHe" target="_blank" rel="noreferrer" title="Join the Discord" aria-label="Join the Discord" style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);margin-left:18px;vertical-align:middle"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
-      <button id="themeToggle" title="Toggle theme" aria-label="Toggle theme" style="background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:13px;margin-left:18px">&#9680;</button>
-    </nav>
-  </header>
+  <a class="discord-toggle" href="https://discord.gg/XR8KCCAdHe" target="_blank" rel="noreferrer" title="Join the Discord" aria-label="Join the Discord">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+  </a>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+    <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
 
-  <main>
-    <h1>Finder vs Everything: which Windows file search tool should you use?</h1>
-    <p class="updated">Last updated: December 6, 2026</p>
-    <p>Short answer: <strong>both read the NTFS file table directly, so both find files instantly.</strong> Everything is the smaller, single-purpose search window with content search and network index serving. Finder adds a launcher, calculator, path jumps and web search in the same box. If you only want a search window, Everything is hard to beat. If you want one hotkey for everything, try Finder.</p>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="logo.png" alt="Finder logo"><span>Finder</span></a>
+      <nav class="top-nav">
+        <a href="./">Home</a>
+        <a class="active" href="compare.html">Finder vs Everything</a>
+        <a href="everything-alternative.html">Everything Alternative</a>
+        <a href="finder-for-windows.html">Finder for Windows</a>
+        <a class="nav-cta" href="https://github.com/anshdadhich/finder-releases/releases">Download</a>
+      </nav>
+    </header>
 
-    <table>
-      <tr><th></th><th>Finder</th><th>Everything (voidtools)</th></tr>
-      <tr><td>Price</td><td>Free</td><td>Free (donationware)</td></tr>
-      <tr><td>Platform</td><td>Windows 10/11</td><td>Windows</td></tr>
-      <tr><td>Search method</td><td>NTFS MFT + USN journal, live updates</td><td>NTFS MFT + USN journal, live updates</td></tr>
-      <tr><td>Installer size</td><td>~3 MB</td><td>Small; portable ZIP available</td></tr>
-      <tr><td>RAM (typical)</td><td>150 - 250 MB</td><td>Tens of MB for millions of files</td></tr>
-      <tr><td>Cache for 3M files</td><td>~28 - 45 MB</td><td>Small on-disk index</td></tr>
-      <tr><td>Initial scan</td><td>3M+ files in ~40s</td><td>Seconds to about a minute per million files</td></tr>
-      <tr><td>Portable</td><td>Yes (portable ZIP)</td><td>Yes (portable ZIP)</td></tr>
-      <tr><td>App launcher</td><td>Yes</td><td>No</td></tr>
-      <tr><td>Calculator</td><td>Yes</td><td>No</td></tr>
-      <tr><td>Path jumps (%TEMP%, UNC)</td><td>Yes</td><td>No (search by path, no jump)</td></tr>
-      <tr><td>Web search</td><td>Yes (@ prefix)</td><td>No</td></tr>
-      <tr><td>Content search inside files</td><td>No</td><td>Yes (content:), slow unless indexed</td></tr>
-      <tr><td>HTTP / ETP server</td><td>No</td><td>Yes</td></tr>
-      <tr><td>Custom hotkey and themes</td><td>Yes (Ctrl+Space default)</td><td>Limited</td></tr>
-    </table>
+    <main>
+      <section class="hero">
+        <div class="section-label">Compare</div>
+        <h1>Finder vs Everything</h1>
+        <p class="sub">Two Windows search tools that read the same NTFS file table. Here is the honest difference.</p>
+        <p class="meta">Last updated: December 6, 2026</p>
+      </section>
 
-    <h2>Where Everything is better</h2>
-    <ul>
-      <li>It is lighter on RAM and has a portable build.</li>
-      <li>It has deeper query syntax: regex, boolean operators, saved filters and export.</li>
-      <li>It can serve its index over HTTP/ETP and search another machine's index.</li>
-      <li>Optional content indexing in the 1.5 beta.</li>
-    </ul>
+      <div class="content">
+        <div class="card">
+          <p><strong>Short answer: they are built for different jobs.</strong> Everything is the reference pure search window. Finder is a launcher that also searches, so you get files, apps, paths, math and the web from one hotkey. Both read the NTFS file table directly, so both feel instant on names.</p>
+          <table>
+            <tr><th></th><th>Finder</th><th>Everything (voidtools)</th></tr>
+            <tr><td>Price</td><td>Free</td><td>Free (donationware)</td></tr>
+            <tr><td>Platform</td><td>Windows 10/11</td><td>Windows</td></tr>
+            <tr><td>Search method</td><td>NTFS MFT + USN journal, live updates</td><td>NTFS MFT + USN journal, live updates</td></tr>
+            <tr><td>Installer size</td><td>~3 MB</td><td>Small; portable ZIP available</td></tr>
+            <tr><td>RAM (typical)</td><td>150 - 250 MB (index, preview caches and launcher UI)</td><td>~100 MB per 1M files - scales with file count</td></tr>
+            <tr><td>Cache for 3M files</td><td>~28 - 45 MB</td><td>Small on-disk index</td></tr>
+            <tr><td>Initial scan</td><td>3M+ files in ~40s</td><td>Seconds to about a minute per million files</td></tr>
+            <tr><td>Portable</td><td>Yes (portable ZIP)</td><td>Yes (portable ZIP)</td></tr>
+            <tr><td>App launcher</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Calculator</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Path jumps (%TEMP%, UNC)</td><td>Yes</td><td>No (search by path, no jump)</td></tr>
+            <tr><td>Web search</td><td>Yes (@ prefix)</td><td>No</td></tr>
+            <tr><td>Content search inside files</td><td>No - pair with Agent Ransack or AnyTXT</td><td>Yes (content:), slow unless indexed</td></tr>
+            <tr><td>HTTP / ETP server</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Custom hotkey and themes</td><td>Yes (Ctrl+Space default)</td><td>Limited</td></tr>
+          </table>
+        </div>
 
-    <h2>Where Finder is better</h2>
-    <ul>
-      <li>One box for files, apps, paths, math and the web.</li>
-      <li>Modern launcher UI with themes and a rebindable hotkey.</li>
-      <li>Path resolution: type <strong>%TEMP%</strong> or a UNC share and jump there.</li>
-      <li>Inline calculator and <strong>@</strong> web search without leaving the keyboard.</li>
-    </ul>
+        <div class="card">
+          <h2>Where Everything still has the edge</h2>
+          <ul>
+            <li>Lower memory use, especially on smaller collections - its index stores names and metadata only.</li>
+            <li>Deeper query syntax: regex, boolean operators, saved filters and export.</li>
+            <li>Content search inside documents, and an HTTP/ETP server for remote indexes.</li>
+            <li>A mature, single-purpose tool that has been refined for years.</li>
+          </ul>
+          <h2>Where Finder is better</h2>
+          <ul>
+            <li>One box for files, apps, paths, math and the web - no second launcher needed.</li>
+            <li>Path resolution: type <strong>%TEMP%</strong> or a UNC share and jump there.</li>
+            <li>A modern launcher UI with themes, previews and a rebindable hotkey.</li>
+            <li>Inline calculator and <strong>@</strong> web search without leaving the keyboard.</li>
+            <li>Small installer (~3 MB) and a compact cache (~28-45 MB for 3M files).</li>
+          </ul>
+        </div>
 
-    <h2>Which should you pick?</h2>
-    <ul>
-      <li>Searching for a file by name and nothing else: <strong>Everything</strong>.</li>
-      <li>Wanting a launcher that also finds files, does math and jumps paths: <strong>Finder</strong>.</li>
-      <li>Searching inside documents: pair either with AnyTXT Searcher, DocFetcher or Agent Ransack.</li>
-      <li>You can install both; they do not conflict. Many power users keep Everything for heavy queries and Finder on Ctrl+Space.</li>
-    </ul>
+        <div class="card">
+          <h2>Which should you pick?</h2>
+          <ul>
+            <li>Searching for a file by name and nothing else: <strong>Everything</strong>.</li>
+            <li>Wanting a launcher that also finds files, does math and jumps paths: <strong>Finder</strong>.</li>
+            <li>Searching inside documents: keep Everything, or pair Finder with Agent Ransack or AnyTXT Searcher.</li>
+            <li>They do not conflict - many power users run both.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/anshdadhich/finder-releases/releases">Download Finder for Windows</a>
+            <a class="btn btn-ghost" href="everything-alternative.html">More Everything alternatives</a>
+          </div>
+        </div>
+      </div>
+    </main>
 
-    <p>Finder is free for Windows 10 and 11.</p>
-    <a class="cta" href="https://github.com/anshdadhich/finder-releases/releases">Download Finder for Windows</a>
-  </main>
+    <footer>
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="foot-brand-title"><img src="logo.png" alt="Finder icon"><span>Finder</span></div>
+          <p>Free Windows file search and launcher. Instant NTFS search, app launcher, path jumps, calculator and web queries with Ctrl+Space.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <div class="foot-col-title">Pages</div>
+            <a href="./">Home</a>
+            <a href="compare.html">Finder vs Everything</a>
+            <a href="everything-alternative.html">Everything Alternative</a>
+            <a href="finder-for-windows.html">Finder for Windows</a>
+          </div>
+          <div class="foot-col">
+            <div class="foot-col-title">Downloads</div>
+            <a href="https://github.com/anshdadhich/finder-releases/releases">Releases</a>
+            <a href="https://github.com/anshdadhich/finder-releases/releases/latest/download/Finder_0.2.8_x64-setup.exe">Windows Installer</a>
+            <a href="https://github.com/anshdadhich/finder-releases/releases/latest/download/Finder_0.2.8_x64-portable.zip">Portable ZIP</a>
+          </div>
+          <div class="foot-col">
+            <div class="foot-col-title">Community</div>
+            <a href="https://discord.gg/XR8KCCAdHe">Discord</a>
+            <a href="https://x.com/Rokieee__">Follow @Rokieee__</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; 2026 Finder. Built with Rust &amp; Tauri.</span>
+        <span>v0.2.8 &middot; Windows 10/11</span>
+      </div>
+    </footer>
+  </div>
 
-  <footer>
-    <span>&copy; 2026 Finder. Built with Rust &amp; Tauri.</span>
-    <span><a href="./">Home</a> &middot; <a href="finder-for-windows.html">Finder for Windows</a></span>
-  </footer>
-  <script>
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-site-theme') === 'light' ? 'light' : 'dark';
-      const next = cur === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-site-theme', next);
-      localStorage.setItem('fs-site-theme', next);
-    });
-  </script>
+  <script src="subpage.js"></script>
 </body>
 </html>
