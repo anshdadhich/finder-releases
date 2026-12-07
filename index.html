@@ -3023,7 +3023,7 @@
 
       function updateCountView() {
         const total = Math.max(0, baseCount + userClicks);
-        countEl.textContent = Number(total - 255).toLocaleString();
+        countEl.textContent = Number(total).toLocaleString();
       }
 
       updateCountView();
@@ -3039,7 +3039,7 @@
           releases.forEach(rel => {
             if (Array.isArray(rel.assets)) {
               rel.assets.forEach(asset => {
-                sum += (asset.download_count || 0);
+                if ((asset.name || '').endsWith('-setup.exe') || (asset.name || '').endsWith('-portable.zip')) sum += (asset.download_count || 0);
               });
             }
           });
